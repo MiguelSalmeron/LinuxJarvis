@@ -7,6 +7,8 @@ __pycache__/
 
 # Configuración personal y credenciales sensibles
 config/api_keys.json
+config/*_token.json
+config/credentials.json
 .env
 
 # Cachés locales e historial de apps

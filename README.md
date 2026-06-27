@@ -122,34 +122,33 @@ main.py → [UI Thread (PyQt6)] + [Async Thread (asyncio)]
 
 ## ⚡ Instalación Rápida (Linux Mint)
 
+1. **Clonar y preparar entorno:**
+   ```bash
+   git clone <repo> && cd "Jarvis M3"
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt && playwright install
+   ```
+
+2. **Configurar claves y memoria:**
+   ```bash
+   cp config/api_keys.json.example config/api_keys.json
+   cp memory/long_term.json.example memory/long_term.json
+   ```
+   *Abre `config/api_keys.json` y escribe tu `gemini_api_key`.
+
+3. **Ejecutar:**
+   ```bash
+   python main.py
+   ```
+
+### 🖥️ Integración de Sistema
 ```bash
-git clone <repo>
-cd "Jarvis M3"
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-playwright install
-python main.py
+python setup.py --full     # Instalar lanzador de escritorio y autostart
+python setup.py --status   # Ver estado de integración
 ```
 
-### Integración con el Sistema
-
-```bash
-# Instalación completa (escritorio + autostart)
-python setup.py --full
-
-# Solo lanzador de escritorio
-python setup.py --install-desktop
-
-# Activar inicio automático
-python setup.py --enable-autostart
-
-# Ver estado de integración
-python setup.py --status
-```
-
-### Activación por Aplausos (3-Clap)
-Si se usa `--hidden`, Jarvis arranca minimizado y silenciado. Se despierta con **3 aplausos rítmicos** (ventana de 150-800ms entre aplausos, debounce EMA contra ruido ambiente).
+### 👏 Activación por Aplausos (3-Clap)
+Con `--hidden`, arranca minimizado y silenciado. Se despierta con **3 aplausos rítmicos** (ventana de 150-800ms, filtro EMA).
 
 ---
 
