@@ -56,6 +56,38 @@ Monitoreo continuo en segundo plano:
 
 ---
 
+## 🎨 Interfaz Gráfica (GUI) Amigable e Inteligente
+
+J.A.R.V.I.S. cuenta con una interfaz de escritorio **futurista, interactiva y de ultra-bajo consumo** diseñada en **PyQt6** con estilo Stark Tech. Está pensada para ser sumamente intuitiva, combinando voz, texto, visión y monitoreo de hardware de un solo vistazo.
+
+### 🛸 Componentes Clave de la Interfaz
+
+#### 1. ⚛️ El Núcleo de Estado (Estilo Arc Reactor)
+En el centro de la interfaz se muestra un **núcleo animado interactivo** que cambia de color, rota, emite pulsos y expande su resplandor (*glow effect*) según lo que J.A.R.V.I.S. está haciendo en tiempo real:
+*   **🟢 Verde Neón (`LISTENING`)**: J.A.R.V.I.S. te escucha activamente a través de tu micrófono. Puedes hablar libremente.
+*   **🔵 Cian Neón (`SPEAKING`)**: El asistente te está respondiendo mediante su sintetizador de voz nativo de ultra-baja latencia.
+*   **🟡 Amarillo Neón (`THINKING` / `PROCESSING`)**: J.A.R.V.I.S. está procesando tu petición, razonando planes de acción de múltiples pasos, o ejecutando comandos.
+*   **🔴 Rojo/Rosa (`MUTED`)**: Tu micrófono está silenciado para mayor privacidad.
+
+#### 2. 📊 Consola de Telemetría (Métricas de Sistema)
+En el panel lateral dispones de barras de rendimiento dinámicas que te informan del estado de salud de tu computadora en tiempo real:
+*   **💻 CPU**: Porcentaje de uso global del procesador.
+*   **🧠 RAM**: Consumo de memoria del sistema.
+*   **🌡️ TEMP**: Temperatura del núcleo del procesador para prevenir sobrecalentamientos.
+*   **🎮 GPU**: Carga de procesamiento gráfico (soporta NVIDIA, AMD e Intel en Linux).
+*   **🌐 NET**: Tráfico de red en Mbps (velocidad de subida + bajada combinada).
+
+#### 3. 📂 Zona Universal Drag & Drop (Zona de Arrastre de Archivos)
+Una zona animada con bordes discontinuos en movimiento donde puedes:
+*   **Arrastrar y soltar cualquier archivo** (imágenes, PDFs, código, planillas Excel, audio, videos).
+*   Al soltarlo, se iluminará en **verde** y J.A.R.V.I.S. lo subirá de inmediato a su memoria de contexto para que le hagas preguntas, pidas resúmenes, solicites correcciones o lo edites.
+
+#### 4. ⌨️ Entrada de Texto Híbrida (`Chat Mode`)
+¿Estás en un café o en una oficina silenciosa? Cambia al **Chat Mode (F2)**:
+*   Despliega un cuadro de entrada de texto moderno y minimalista para que interactúes con J.A.R.V.I.S. mediante el teclado sin necesidad de hablarle por micrófono, recibiendo sus respuestas escritas de forma instantánea.
+
+---
+
 ## 🏗️ Arquitectura
 
 ```
