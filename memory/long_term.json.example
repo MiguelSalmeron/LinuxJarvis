@@ -1,0 +1,46 @@
+{
+  "identity": {
+    "name": {
+      "value": "[Tu Nombre]",
+      "updated": "2026-06-27"
+    },
+    "preferred_name": {
+      "value": "[Tu Apodo o Título]",
+      "updated": "2026-06-27"
+    },
+    "age": {
+      "value": "[Tu Edad]",
+      "updated": "2026-06-27"
+    },
+    "language": {
+      "value": "Spanish",
+      "updated": "2026-06-27"
+    },
+    "career_status": {
+      "value": "[Tu Ocupación o Estado Profesional]",
+      "updated": "2026-06-27"
+    }
+  },
+  "preferences": {
+    "language": {
+      "value": "Spanish",
+      "updated": "2026-06-27"
+    },
+    "default_browser": {
+      "value": "firefox",
+      "updated": "2026-06-27"
+    },
+    "color_preference": {
+      "value": "dark",
+      "updated": "2026-06-27"
+    }
+  },
+  "projects": {},
+  "relationships": {},
+  "wishes": {},
+  "notes": {},
+  "episodes": {},
+  "knowledge": {},
+  "calendar_context": {},
+  "email_context": {}
+}

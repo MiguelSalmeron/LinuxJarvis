@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=JARVIS Mark XXXIX
+Comment=Asistente Personal IA — Control por voz y visual
+Exec=sh -c 'cd "%k" && .venv/bin/python3 main.py --hidden'
+Icon=%k/face.png
+Path=%k
+Terminal=false
+Type=Application
+Categories=Utility;AI;System;
+Keywords=assistant;ai;voice;control;plank;mint;
+StartupNotify=true
+StartupWMClass=JARVIS
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+X-GNOME-Autostart-enabled=true
+X-KDE-Autostart-enabled=true
+X-MATE-Autostart-enabled=true

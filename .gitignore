@@ -1,0 +1,18 @@
+# Entornos Virtuales y Cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Configuración personal y credenciales sensibles
+config/api_keys.json
+.env
+
+# Cachés locales e historial de apps
+data/app_database_cache.json
+data/chroma_db/
+
+# Memorias y conversaciones personales locales
+memory/long_term.json
+memory/episodic_*.json
