@@ -5,6 +5,7 @@ Sistema de instalación y gestión desktop para MARK XXXIX
 """
 
 import argparse
+import json
 import subprocess
 import sys
 import shutil
@@ -128,6 +129,95 @@ def disable_autostart() -> bool:
     return True
 
 
+def configure_templates(base_dir: Path) -> bool:
+    """Prepara archivos de configuración e interactúa con el usuario para establecer la clave API"""
+    print("⚙️  Configurando plantillas y entornos de J.A.R.V.I.S...")
+    
+    config_dir = base_dir / "config"
+    memory_dir = base_dir / "memory"
+    
+    api_key_json = config_dir / "api_keys.json"
+    api_key_json_example = config_dir / "api_keys.json.example"
+    
+    long_term_json = memory_dir / "long_term.json"
+    long_term_json_example = memory_dir / "long_term.json.example"
+    
+    env_file = base_dir / ".env"
+    env_file_example = base_dir / ".env.example"
+    
+    # 1. Copiar api_keys.json
+    copied_api = False
+    if not api_key_json.exists() and api_key_json_example.exists():
+        try:
+            shutil.copy(api_key_json_example, api_key_json)
+            print(f"✅ Creado: {api_key_json} (desde plantilla)")
+            copied_api = True
+        except Exception as e:
+            print(f"❌ Error al copiar api_keys.json: {e}")
+            
+    # 2. Copiar long_term.json
+    if not long_term_json.exists() and long_term_json_example.exists():
+        try:
+            shutil.copy(long_term_json_example, long_term_json)
+            print(f"✅ Creado: {long_term_json} (desde plantilla)")
+        except Exception as e:
+            print(f"❌ Error al copiar long_term.json: {e}")
+            
+    # 3. Copiar .env
+    if not env_file.exists() and env_file_example.exists():
+        try:
+            shutil.copy(env_file_example, env_file)
+            print(f"✅ Creado: {env_file} (desde plantilla)")
+        except Exception as e:
+            print(f"❌ Error al copiar .env: {e}")
+
+    # 4. Configuración interactiva de la clave API
+    has_placeholder = False
+    if api_key_json.exists():
+        try:
+            data = json.loads(api_key_json.read_text(encoding="utf-8"))
+            if data.get("gemini_api_key") == "YOUR_GEMINI_API_KEY_HERE":
+                has_placeholder = True
+        except Exception:
+            pass
+            
+    if copied_api or has_placeholder:
+        print("\n🎤 J.A.R.V.I.S. requiere una clave de API de Google Gemini para funcionar.")
+        print("💡 Puedes obtener una gratuita en: https://aistudio.google.com/")
+        try:
+            resp = input("🔑 ¿Deseas ingresar tu clave de API de Gemini ahora mismo? (s/n): ").strip().lower()
+            if resp in ("s", "si", "yes", "y"):
+                key = input("👉 Ingresa tu Gemini API Key (ej. AIzaSy...): ").strip()
+                if key:
+                    # Guardar en api_keys.json
+                    try:
+                        data = json.loads(api_key_json.read_text(encoding="utf-8"))
+                        data["gemini_api_key"] = key
+                        api_key_json.write_text(json.dumps(data, indent=4), encoding="utf-8")
+                        print("✅ Clave de API guardada exitosamente en config/api_keys.json")
+                    except Exception as e:
+                        print(f"❌ Error guardando clave en api_keys.json: {e}")
+                        
+                    # Guardar en .env
+                    if env_file.exists():
+                        try:
+                            content = env_file.read_text(encoding="utf-8")
+                            content = content.replace("GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE", f"GEMINI_API_KEY={key}")
+                            env_file.write_text(content, encoding="utf-8")
+                            print("✅ Clave de API guardada exitosamente en .env")
+                        except Exception as e:
+                            print(f"❌ Error guardando clave en .env: {e}")
+                else:
+                    print("⚠️  No ingresaste ninguna clave. Deberás configurarla manualmente más tarde.")
+            else:
+                print("ℹ️  Entendido. Puedes configurar tu clave de API manualmente más tarde.")
+        except (KeyboardInterrupt, EOFError):
+            print("\n⚠️  Configuración de clave cancelada.")
+            
+    print()
+    return True
+
+
 def install_requirements() -> bool:
     """Instala dependencias de Python"""
     print("📦 Instalando requisitos...")
@@ -242,10 +332,20 @@ def main():
         action="store_true",
         help="Mostrar estado de la integración"
     )
+    parser.add_argument(
+        "--configure",
+        action="store_true",
+        help="Prepara los archivos de configuración (.env, api_keys, long_term) de forma interactiva"
+    )
 
     args = parser.parse_args()
 
     base_dir = get_base_dir()
+
+    # Operación de configuración interactiva
+    if args.configure:
+        configure_templates(base_dir)
+        return 0
 
     # Mostrar estado
     if args.status:
@@ -255,6 +355,7 @@ def main():
     # Modos combinados
     if args.full:
         print("🚀 Instalando JARVIS completamente...\n")
+        configure_templates(base_dir)
         ok = True
         ok &= install_requirements()
         ok &= install_playwright()
@@ -268,6 +369,7 @@ def main():
 
     # Operaciones individuales
     if args.basic:
+        configure_templates(base_dir)
         ok = install_requirements() and install_playwright()
         return 0 if ok else 1
 
@@ -289,6 +391,7 @@ def main():
 
     # Sin flags: mostrar ayuda
     parser.print_help()
+    print("\n👉 Sugerencia: Ejecuta 'python setup.py --configure' para preparar tus archivos de configuración e ingresar tu clave API de Gemini de forma interactiva.\n")
     return 0
 
 
